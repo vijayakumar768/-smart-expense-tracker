@@ -104,7 +104,12 @@
 <script>
 let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
 let budget = Number(localStorage.getItem("budget")) || 0;
+document.getElementById("budget").value = budget || "";
 
+if (budget > 0) {
+  document.getElementById("budgetStatus").innerText =
+    "Budget saved: ₹" + budget;
+}
 function saveBudget() {
   const value = Number(document.getElementById("budget").value);
 
