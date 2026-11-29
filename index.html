@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Expense Tracker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      padding: 20px;
+      margin: 0;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2563eb;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      box-sizing: border-box;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      font-size: 16px;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .total {
+      background: #dbeafe;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    li {
+      padding: 12px;
+      margin-top: 10px;
+      background: #f3f4f6;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>💰 Expense Tracker</h1>
+
+    <input id="description" placeholder="Expense name">
+
+    <input id="amount" type="number" placeholder="Amount (₹)">
+
+    <select id="category">
+      <option value="Food">Food</option>
+      <option value="Travel">Travel</option>
+      <option value="Shopping">Shopping</option>
+      <option value="Bills">Bills</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <button onclick="addExpense()">Add Expense</button>
+
+    <div class="total">
+      <h2>Total Spent</h2>
+      <h2 id="total">₹0</h2>
+    </div>
+
+    <h3>Expenses</h3>
+    <ul id="expenseList"></ul>
+  </div>
+
+  <script>
+    let total = 0;
+
+    function addExpense() {
+      const description = document.getElementById("description").value;
+      const amount = Number(document.getElementById("amount").value);
+      const category = document.getElementById("category").value;
+
+      if (description === "" || amount <= 0) {
+        alert("Enter valid details!");
+        return;
+      }
+
+      total = total + amount;
+
+      document.getElementById("total").innerText = "₹" + total;
+
+      const li = document.createElement("li");
+      li.innerText = description + " - ₹" + amount + " (" + category + ")";
+
+      document.getElementById("expenseList").appendChild(li);
+
+      document.getElementById("description").value = "";
+      document.getElementById("amount").value = "";
+    }
+  </script>
+
+</body>
+</html>
