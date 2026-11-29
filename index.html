@@ -131,18 +131,18 @@ function renderExpenses() {
   document.getElementById("total").innerText = "₹" + total;
 }
   const now = new Date();
-const currentMonth = now.getMonth();
-const currentYear = now.getFullYear();
+const today = new Date();
+const currentMonth = String(today.getMonth() + 1).padStart(2, "0");
+const currentYear = String(today.getFullYear());
 
 const monthlyTotal = expenses.reduce(function(sum, expense) {
   if (!expense.date) return sum;
 
-  const expenseDate = new Date(expense.date + "T00:00:00");
+  const parts = expense.date.split("-");
+  const expenseYear = parts[0];
+  const expenseMonth = parts[1];
 
-  if (
-    expenseDate.getMonth() === currentMonth &&
-    expenseDate.getFullYear() === currentYear
-  ) {
+  if (expenseMonth === currentMonth && expenseYear === currentYear) {
     return sum + expense.amount;
   }
 
