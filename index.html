@@ -66,6 +66,8 @@
 
     <input id="description" placeholder="Expense name">
 
+<input id="date" type="date">
+    
     <input id="amount" type="number" placeholder="Amount (₹)">
 
     <select id="category">
@@ -103,7 +105,7 @@ function renderExpenses() {
 
     const li = document.createElement("li");
 
-    li.innerText = expense.description + " - ₹" + expense.amount + " (" + expense.category + ") ";
+    li.innerText = expense.description + " - ₹" + expense.amount + " (" + expense.category + ") - " + (expense.date || "No date");
 
     const deleteBtn = document.createElement("button");
     deleteBtn.innerText = "Delete";
@@ -129,17 +131,18 @@ function renderExpenses() {
     const description = document.getElementById("description").value;
     const amount = Number(document.getElementById("amount").value);
     const category = document.getElementById("category").value;
-
+const date = document.getElementById("date").value;
     if (description === "" || amount <= 0) {
       alert("Enter valid details!");
       return;
     }
 
     expenses.push({
-      description: description,
-      amount: amount,
-      category: category
-    });
+  description: description,
+  amount: amount,
+  category: category,
+  date: date
+});
 
     localStorage.setItem("expenses", JSON.stringify(expenses));
 
