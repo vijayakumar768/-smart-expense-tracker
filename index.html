@@ -103,7 +103,24 @@
 
 <script>
 let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+let budget = Number(localStorage.getItem("budget")) || 0;
 
+function saveBudget() {
+  const value = Number(document.getElementById("budget").value);
+
+  if (value <= 0) {
+    alert("Enter a valid budget!");
+    return;
+  }
+
+  budget = value;
+  localStorage.setItem("budget", budget);
+
+  document.getElementById("budgetStatus").innerText =
+    "Budget saved: ₹" + budget;
+
+  alert("Budget saved successfully!");
+}
 function setTodayDate() {
   const today = new Date();
   const yyyy = today.getFullYear();
@@ -201,10 +218,6 @@ function addExpense() {
 setTodayDate();
 renderExpenses();
 </script>
-  
-
-(2, "0");
-const dd = String(today.getDate()).padSta
   
 </body>
 </html>
