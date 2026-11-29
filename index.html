@@ -81,6 +81,10 @@
     <button onclick="addExpense()">Add Expense</button>
 
     <div class="total">
+      <div class="total">
+  <h3>This Month's Spending</h3>
+  <h2 id="monthlyTotal">₹0</h2>
+      </div>
       <h2>Total Spent</h2>
       <h2 id="total">₹0</h2>
     </div>
@@ -125,7 +129,26 @@ function renderExpenses() {
 
   document.getElementById("total").innerText = "₹" + total;
 }
-  
+  const now = new Date();
+const currentMonth = now.getMonth();
+const currentYear = now.getFullYear();
+
+const monthlyTotal = expenses.reduce(function(sum, expense) {
+  if (!expense.date) return sum;
+
+  const expenseDate = new Date(expense.date + "T00:00:00");
+
+  if (
+    expenseDate.getMonth() === currentMonth &&
+    expenseDate.getFullYear() === currentYear
+  ) {
+    return sum + expense.amount;
+  }
+
+  return sum;
+}, 0);
+
+document.getElementById("monthlyTotal").innerText = "₹" + monthlyTotal;
 
   function addExpense() {
     const description = document.getElementById("description").value;
