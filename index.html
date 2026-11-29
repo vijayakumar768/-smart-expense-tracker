@@ -87,32 +87,53 @@
     <ul id="expenseList"></ul>
   </div>
 
-  <script>
+
+<script>
+  let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+
+  function renderExpenses() {
+    const list = document.getElementById("expenseList");
+    list.innerHTML = "";
+
     let total = 0;
 
-    function addExpense() {
-      const description = document.getElementById("description").value;
-      const amount = Number(document.getElementById("amount").value);
-      const category = document.getElementById("category").value;
-
-      if (description === "" || amount <= 0) {
-        alert("Enter valid details!");
-        return;
-      }
-
-      total = total + amount;
-
-      document.getElementById("total").innerText = "₹" + total;
+    expenses.forEach(function(expense) {
+      total += expense.amount;
 
       const li = document.createElement("li");
-      li.innerText = description + " - ₹" + amount + " (" + category + ")";
+      li.innerText = expense.description + " - ₹" + expense.amount + " (" + expense.category + ")";
+      list.appendChild(li);
+    });
 
-      document.getElementById("expenseList").appendChild(li);
+    document.getElementById("total").innerText = "₹" + total;
+  }
 
-      document.getElementById("description").value = "";
-      document.getElementById("amount").value = "";
+  function addExpense() {
+    const description = document.getElementById("description").value;
+    const amount = Number(document.getElementById("amount").value);
+    const category = document.getElementById("category").value;
+
+    if (description === "" || amount <= 0) {
+      alert("Enter valid details!");
+      return;
     }
-  </script>
 
+    expenses.push({
+      description: description,
+      amount: amount,
+      category: category
+    });
+
+    localStorage.setItem("expenses", JSON.stringify(expenses));
+
+    document.getElementById("description").value = "";
+    document.getElementById("amount").value = "";
+
+    renderExpenses();
+  }
+
+  renderExpenses();
+</script>
+  
 </body>
 </html>
