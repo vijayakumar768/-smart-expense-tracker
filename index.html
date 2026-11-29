@@ -88,7 +88,8 @@
       <h2>Total Spent</h2>
       <h2 id="total">₹0</h2>
     </div>
-
+<h3>Category Summary</h3>
+<ul id="categorySummary"></ul>
     <h3>Expenses</h3>
     <ul id="expenseList"></ul>
   </div>
@@ -177,7 +178,21 @@ const mm = String(today.getMonth() + 1).padStart(2, "0");
 const dd = String(today.getDate()).padStart(2, "0");
 
 document.getElementById("date").value = yyyy + "-" + mm + "-" + dd;
+const categoryTotals = {};
 
+expenses.forEach(function(expense) {
+  categoryTotals[expense.category] =
+    (categoryTotals[expense.category] || 0) + expense.amount;
+});
+
+const categoryList = document.getElementById("categorySummary");
+categoryList.innerHTML = "";
+
+for (const category in categoryTotals) {
+  const li = document.createElement("li");
+  li.innerText = category + " - ₹" + categoryTotals[category];
+  categoryList.appendChild(li);
+}
     renderExpenses();
   }
 
