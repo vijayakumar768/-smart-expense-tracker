@@ -182,7 +182,19 @@ function renderExpenses() {
 
   document.getElementById("total").innerText = "₹" + total;
   document.getElementById("monthlyTotal").innerText = "₹" + monthlyTotal;
+const budgetStatus = document.getElementById("budgetStatus");
 
+if (budget > 0) {
+  const remaining = budget - monthlyTotal;
+
+  if (remaining < 0) {
+    budgetStatus.innerText =
+      "⚠️ Budget exceeded by ₹" + Math.abs(remaining);
+  } else {
+    budgetStatus.innerText =
+      "₹" + remaining + " budget remaining";
+  }
+}
   const categoryList = document.getElementById("categorySummary");
   categoryList.innerHTML = "";
 
