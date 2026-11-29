@@ -91,22 +91,39 @@
 <script>
   let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
 
-  function renderExpenses() {
-    const list = document.getElementById("expenseList");
-    list.innerHTML = "";
+  
+function renderExpenses() {
+  const list = document.getElementById("expenseList");
+  list.innerHTML = "";
 
-    let total = 0;
+  let total = 0;
 
-    expenses.forEach(function(expense) {
-      total += expense.amount;
+  expenses.forEach(function(expense, index) {
+    total += expense.amount;
 
-      const li = document.createElement("li");
-      li.innerText = expense.description + " - ₹" + expense.amount + " (" + expense.category + ")";
-      list.appendChild(li);
-    });
+    const li = document.createElement("li");
 
-    document.getElementById("total").innerText = "₹" + total;
-  }
+    li.innerText = expense.description + " - ₹" + expense.amount + " (" + expense.category + ") ";
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.innerText = "Delete";
+    deleteBtn.style.width = "auto";
+    deleteBtn.style.background = "#dc2626";
+    deleteBtn.style.marginLeft = "10px";
+
+    deleteBtn.onclick = function() {
+      expenses.splice(index, 1);
+      localStorage.setItem("expenses", JSON.stringify(expenses));
+      renderExpenses();
+    };
+
+    li.appendChild(deleteBtn);
+    list.appendChild(li);
+  });
+
+  document.getElementById("total").innerText = "₹" + total;
+}
+  
 
   function addExpense() {
     const description = document.getElementById("description").value;
